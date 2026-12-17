@@ -1,13 +1,13 @@
 .. This work is licensed under a Creative Commons Attribution 4.0 International License.
 .. SPDX-License-Identifier: CC-BY-4.0
-.. Copyright (C) 2021-2025 Wind River Systems, Inc.
+.. Copyright (C) 2021-2026 Wind River Systems, Inc.
 
 
 Release-notes
 =============
 
 
-This document provides the release notes for 2.3.0 of INF O2 service.
+This document provides the release notes for 2.4.0 of INF O2 service.
 
 .. contents::
    :depth: 3
@@ -19,6 +19,8 @@ Version History
 
 +------------+----------+------------------------------------------------+-------------+
 | **Date**   | **Ver.** | **Author**                                     | **Comment** |
++------------+----------+------------------------------------------------+-------------+
+| 2026-12-15 | 2.4.0    | Gabriel Diniz Cremel, Jon Zhang                | O Release   |
 +------------+----------+------------------------------------------------+-------------+
 | 2026-07-01 | 2.3.0    | Vineela Pachchipulusu, Jon Zhang               | N Release   |
 +------------+----------+------------------------------------------------+-------------+
@@ -38,6 +40,28 @@ Version History
 +------------+----------+------------------------------------------------+-------------+
 | 2021-12-15 | 1.0.0    | Bin Yang, Jon Zhang                            | E Release   |
 +------------+----------+------------------------------------------------+-------------+
+
+Version 2.4.0, 2026-12-15
+-------------------------
+
+-  Security compliance
+
+   -  Run the O2 service container as the non-root user ``orano2``
+      (CIS Docker v1.5.0 - 4.1)
+   -  The o2api listener inside the pod moves from port 80 to 8080;
+      service port 5005 and nodePorts 30205, 10022 and 30022 are
+      unchanged, so SMO endpoints are unaffected
+   -  The helmcli container still runs as root for sshd on port 22
+
+-  Upgrade notes
+
+   -  Image 2.4.0 must be deployed with the matching helm chart. The
+      previous chart starts gunicorn on port 80, which fails when the
+      container runs as non-root
+
+-  Other updates
+
+   -  Align the docs tox environments with the Read the Docs build
 
 Version 2.3.0, 2026-07-01
 -------------------------
